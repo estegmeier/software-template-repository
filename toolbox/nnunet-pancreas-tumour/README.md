@@ -85,7 +85,7 @@ directory. The output directory does not need to be world writable, provided
 
 ## FEM metadata
 
-The standalone task, bundle, and workflow are in `metadata/`. The FEM task
+The standalone task, bundle, and workflow are in `metadata/FEM/`. The FEM task
 preserves the image command (`/bin/bash /app/start_nnunet.sh`) and sets
 `nnUNet_input` and `nnUNet_output` to the input directory and FEM runtime
 output directory respectively.
