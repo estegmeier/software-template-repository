@@ -86,9 +86,17 @@ output directory respectively.
 
 ## Onboarding test
 
-The required static 18F-FET PET brain-tumour test input is not currently
-available as suitable public, redistributable DICOM data. This tool therefore
-has no runnable integration fixture; see `test/`.
+`test/` contains a committed synthetic DICOM PET input, a committed reference
+output, the deterministic generator for the input, and one onboarding runner.
+No public and redistributable static 18F-FET PET brain-tumour series is
+available, so the input is a phantom computed from the MNI ICBM152 brain
+template, with two lesions of known geometry; the test shows that the
+container runs end to end, not that the model is clinically accurate. The
+runner writes generated files only to the ignored `test/actual_output/`
+directory.
+
+Run `bash test/run_eucaim_onboarding_test.sh`. See `test/README.md` for
+the fixture and onboarding workflow.
 
 ## Logging
 
@@ -118,8 +126,9 @@ and pretrained nnU-Net model weights.
 
 ### Test data preparation
 
-No test-data downloader is currently provided because a suitable public
-18F-FET PET fixture has not yet been identified.
+The test input is committed, so running the onboarding test needs no download.
+Regenerating it downloads the MNI ICBM152 2009c template from
+`www.bic.mni.mcgill.ca` over HTTPS; see `test/README.md`.
 
 ## Hardware requirements
 
@@ -143,9 +152,9 @@ No test-data downloader is currently provided because a suitable public
 - Peak memory usage depends primarily on the size of the currently processed
   series. Multiple series are processed sequentially.
 
-Peak GPU memory and runtime have not been measured, because no redistributable
-18F-FET PET test series is available; see `test/test_status.yaml`. Provision
-at least 8 GB, as for the other nnU-Net EUCAIM tools.
+Peak GPU memory has not been measured on real patient-sized series; the
+synthetic test series in `test/example_input/` is smaller. Provision at least
+8 GB, as for the other nnU-Net EUCAIM tools.
 
 ### Storage
 
@@ -175,4 +184,14 @@ Medical Image Computing (MIC), German Cancer Research Center (DKFZ).
 
 The container implementation is licensed under Apache-2.0; see `LICENSE`.
 Use of the pretrained model weights remains subject to the license and usage
-conditions of the dataset on which the model was trained.
+conditions of the dataset on which the model was trained. The synthetic test
+data under `test/example_input/` and `test/example_output/` is derived from
+the MNI ICBM152 2009c template and carries its copyright notice; see
+`test/example_input/DATA_LICENSE.md`.
+
+The pretrained weights are R. Gutsche et al., "Automated brain tumor detection
+and segmentation for treatment response assessment using amino acid PET",
+Zenodo, https://zenodo.org/records/8189234, licensed under CC BY 4.0
+(https://creativecommons.org/licenses/by/4.0/). They were trained on 18F-FET
+PET data from Forschungszentrum Jülich; see J Nucl Med (2023),
+https://doi.org/10.2967/jnumed.123.265725.

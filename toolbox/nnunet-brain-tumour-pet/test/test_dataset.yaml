@@ -1,0 +1,29 @@
+# Committed synthetic DICOM integration-test input.
+input_directory: dataset/imaging_data/SYNTH-FET-002/2.25.103312962299737050852687951683299854899/2.25.317810335062603525300440155123319912937
+patient_id: SYNTH-FET-002
+study_instance_uid: 2.25.103312962299737050852687951683299854899
+series_instance_uid: 2.25.317810335062603525300440155123319912937
+frame_of_reference_uid: 2.25.42291961456135645208103399160899163058
+modality: PT
+tracer: 18F-FET
+acquisition: static
+synthetic_data: "YES"
+expected_instances: 63
+expected_rows: 192
+expected_columns: 192
+
+source: synthetic phantom from the MNI ICBM152 2009c template, no patient data
+template_url: https://www.bic.mni.mcgill.ca/~vfonov/icbm/2009/mni_icbm152_nlin_sym_09c_nifti.zip
+template_sha256: ed981b4611ddd797a22f539035979723ecb1badebd06dcd85df149b5ef00890d
+generator: test/make_mni_fet_phantom.py
+generator_parameters:
+  tbr: 2.6
+  small_tbr: 2.0
+  noise: 0.07
+  seed: 169
+license: Apache-2.0 AND LicenseRef-HPND-MNI
+
+# The generator is deterministic: running it with the parameters above on the
+# template archive with this checksum reproduces the committed series byte
+# for byte.
+derivation: synthetic phantom, version 1
