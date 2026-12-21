@@ -18,7 +18,7 @@ converts predictions to DICOM SEG.
 `nnunet:base-1.1.0` is a build-only dependency, not an EUCAIM tool or FEM
 runtime dependency. It is built from the
 [nnunet-eucaim-docker repository](https://github.com/MIC-DKFZ/nnunet-eucaim-docker)
-at commit `0bb3da7d880c44b555d1439833de94b50db294a8`. The base build context
+at commit `bd191c1dc3b6559d4f15f5b7ec92fd15b4da3e5d`. The base build context
 includes `nnunet-base/Dockerfile`, `nnunet-base/start_nnunet.sh`,
 `nnunet-base/scripts/`, and `nnunet-base/nnunetv1.patch`. The container
 sources are Apache-2.0 licensed.
