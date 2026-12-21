@@ -54,8 +54,8 @@ metadata:
   version_control:
     repository: "https://github.com/MIC-DKFZ/nnunet-eucaim-docker"
     branch: "main"
-    commit: "084b4f1371869b3cc8eeda7d60e14d3d613b5f2a"
-    tag: "1.0.0"
+    commit: "0bb3da7d880c44b555d1439833de94b50db294a8"
+    tag: "1.1.0"
   compliance:
     data_classification: private
     retention_policy:
