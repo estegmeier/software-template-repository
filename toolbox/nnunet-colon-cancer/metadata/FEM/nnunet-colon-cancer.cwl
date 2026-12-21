@@ -7,7 +7,7 @@ doc: Segments colon cancer primaries from DICOM series using nnU-Net Task010_Col
 
 requirements:
   - class: DockerRequirement
-    dockerPull: harbor.eucaim.cancerimage.eu/processing-tools/nnunet-colon-cancer:1.0.0
+    dockerPull: harbor.eucaim.cancerimage.eu/processing-tools/nnunet-colon-cancer:1.1.0
   - class: EnvVarRequirement
     envDef:
       - envName: nnUNet_input

@@ -15,7 +15,7 @@ set -euo pipefail
 # Resolve paths and configuration.
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 CONTAINER_RUNTIME="${CONTAINER_RUNTIME:-docker}"
-APP_IMAGE="harbor.eucaim.cancerimage.eu/processing-tools/nnunet-kidney-tumour:1.0.0"
+APP_IMAGE="harbor.eucaim.cancerimage.eu/processing-tools/nnunet-kidney-tumour:1.1.0"
 INPUT_DIR="${INPUT_DIR:-${SCRIPT_DIR}/example_input}"
 OUTPUT_DIR="${OUTPUT_DIR:-${SCRIPT_DIR}/actual_output}"
 VENV_DIR="${VENV_DIR:-${SCRIPT_DIR}/.venv_onboarding}"
@@ -61,7 +61,7 @@ mkdir -p "${OUTPUT_DIR}"
 log "Running image with input ${INPUT_DIR}"
 "${CONTAINER_RUNTIME}" run --rm \
   "${GPU_ARGS[@]}" \
-  -e "HOST_UID=$(id -u)" -e "HOST_GID=$(id -g)" \
+  --user "$(id -u):$(id -g)" \
   -v "${INPUT_DIR}:/home/eucaim/nnUNet_input:ro" \
   -v "${OUTPUT_DIR}:/home/eucaim/nnUNet_output" \
   "${APP_IMAGE}"

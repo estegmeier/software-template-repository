@@ -7,11 +7,11 @@ thirteen abdominal organs in a DICOM series and returns a DICOM SEG object.
 The task uses the already registered image:
 
 ```text
-harbor.eucaim.cancerimage.eu/processing-tools/nnunet-abdominal-organ-segmentation:1.0.0
+harbor.eucaim.cancerimage.eu/processing-tools/nnunet-abdominal-organ-segmentation:1.1.0
 ```
 
 The Dockerfile records the model-specific final image layer. It is built after
-the shared `nnunet:base-1.0.0` image in the image-build pipeline; FEM uses the
+the shared `nnunet:base-1.1.0` image in the image-build pipeline; FEM uses the
 final Harbor image above.
 
 ## Input and output
@@ -59,26 +59,23 @@ directory.
 ## Usage
 
 ```bash
-docker run --rm --gpus all \
-  -e HOST_UID=$(id -u) -e HOST_GID=$(id -g) \
+docker run --rm --gpus all --user $(id -u):$(id -g) \
   -v "$PWD/input:/home/eucaim/nnUNet_input:ro" \
   -v "$PWD/output:/home/eucaim/nnUNet_output" \
-  harbor.eucaim.cancerimage.eu/processing-tools/nnunet-abdominal-organ-segmentation:1.0.0
+  harbor.eucaim.cancerimage.eu/processing-tools/nnunet-abdominal-organ-segmentation:1.1.0
 ```
 
 The input and output paths may also be given as arguments, which is how the
 platform supplies them:
 
 ```bash
-  harbor.eucaim.cancerimage.eu/processing-tools/nnunet-abdominal-organ-segmentation:1.0.0 \
-  /bin/bash /app/start_nnunet.sh \
+  harbor.eucaim.cancerimage.eu/processing-tools/nnunet-abdominal-organ-segmentation:1.1.0 \
   --input_directory /home/eucaim/nnUNet_input \
   --output_directory /home/eucaim/nnUNet_output
 ```
 
 DICOM SEG files are written to a `segmentations/` subdirectory of the output
-directory. The output directory does not need to be world writable, provided
-`HOST_UID` matches its owner.
+directory, which must be writable by the user given with `--user`.
 
 ## FEM metadata
 

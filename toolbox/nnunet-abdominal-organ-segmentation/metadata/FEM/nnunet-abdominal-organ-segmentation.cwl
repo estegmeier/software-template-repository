@@ -7,7 +7,7 @@ doc: Segments thirteen abdominal organs from DICOM series using nnU-Net Task017_
 
 requirements:
   - class: DockerRequirement
-    dockerPull: harbor.eucaim.cancerimage.eu/processing-tools/nnunet-abdominal-organ-segmentation:1.0.0
+    dockerPull: harbor.eucaim.cancerimage.eu/processing-tools/nnunet-abdominal-organ-segmentation:1.1.0
   - class: EnvVarRequirement
     envDef:
       - envName: nnUNet_input

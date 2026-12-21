@@ -7,7 +7,7 @@ doc: Segments kidney, tumour, and cyst from DICOM series using nnU-Net Task135_K
 
 requirements:
   - class: DockerRequirement
-    dockerPull: harbor.eucaim.cancerimage.eu/processing-tools/nnunet-kidney-tumour:1.0.0
+    dockerPull: harbor.eucaim.cancerimage.eu/processing-tools/nnunet-kidney-tumour:1.1.0
   - class: EnvVarRequirement
     envDef:
       - envName: nnUNet_input

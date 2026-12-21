@@ -7,7 +7,7 @@ doc: Segments liver and liver tumour from DICOM series using nnU-Net Task029_LiT
 
 requirements:
   - class: DockerRequirement
-    dockerPull: harbor.eucaim.cancerimage.eu/processing-tools/nnunet-liver-tumour:1.0.0
+    dockerPull: harbor.eucaim.cancerimage.eu/processing-tools/nnunet-liver-tumour:1.1.0
   - class: EnvVarRequirement
     envDef:
       - envName: nnUNet_input

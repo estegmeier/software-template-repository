@@ -7,7 +7,7 @@ doc: Segments brain tumours from PET imaging from DICOM series using nnU-Net Tas
 
 requirements:
   - class: DockerRequirement
-    dockerPull: harbor.eucaim.cancerimage.eu/processing-tools/nnunet-brain-tumour-pet:1.0.0
+    dockerPull: harbor.eucaim.cancerimage.eu/processing-tools/nnunet-brain-tumour-pet:1.1.0
   - class: EnvVarRequirement
     envDef:
       - envName: nnUNet_input
