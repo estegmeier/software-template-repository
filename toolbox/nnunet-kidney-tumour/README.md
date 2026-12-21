@@ -178,3 +178,8 @@ Medical Image Computing (MIC), German Cancer Research Center (DKFZ).
 The container implementation is licensed under Apache-2.0; see `LICENSE`.
 Use of the pretrained model weights remains subject to the license and usage
 conditions of the dataset on which the model was trained.
+
+The pretrained weights are F. Isensee, "pretrained nnU-Net weights for KiTS21",
+Zenodo, https://doi.org/10.5281/zenodo.5126443, licensed under CC BY 4.0
+(https://creativecommons.org/licenses/by/4.0/). They were trained on the KiTS21
+challenge dataset (https://kits21.kits-challenge.org/).

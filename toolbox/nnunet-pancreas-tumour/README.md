@@ -185,3 +185,10 @@ Medical Image Computing (MIC), German Cancer Research Center (DKFZ).
 The container implementation is licensed under Apache-2.0; see `LICENSE`.
 Use of the pretrained model weights remains subject to the license and usage
 conditions of the dataset on which the model was trained.
+
+The pretrained weights are F. Isensee, P. F. Jäger, S. A. A. Kohl, J. Petersen
+and K. H. Maier-Hein, "pretrained models for 3D semantic image segmentation
+with nnU-Net", Zenodo, https://doi.org/10.5281/zenodo.4003545, licensed under
+CC BY-NC 4.0 (https://creativecommons.org/licenses/by-nc/4.0/). They were
+trained on the Pancreas task of the Medical Segmentation Decathlon
+(http://medicaldecathlon.com/).
